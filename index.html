@@ -5,24 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zync Technologies — AI | Cloud | Cybersecurity</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        #060b18;
-      --bg2:       #0a0f1e;
-      --bg3:       #0d1428;
-      --blue:      #3b82f6;
-      --indigo:    #6366f1;
-      --purple:    #a855f7;
-      --cyan:      #06b6d4;
-      --text:      #e2e8f0;
-      --muted:     #64748b;
-      --border:    rgba(99,102,241,0.18);
-      --glass-bg:  rgba(255,255,255,0.04);
-      --glass-bd:  rgba(255,255,255,0.08);
-      --grad:      linear-gradient(135deg, var(--blue), var(--indigo), var(--purple));
+      --bg:       #04080f;
+      --bg2:      #070d1a;
+      --blue:     #3b82f6;
+      --indigo:   #6366f1;
+      --purple:   #a855f7;
+      --cyan:     #22d3ee;
+      --pink:     #ec4899;
+      --text:     #e2e8f0;
+      --muted:    #64748b;
+      --border:   rgba(99,102,241,0.2);
+      --glass:    rgba(255,255,255,0.03);
+      --glass-b:  rgba(255,255,255,0.07);
+      --grad:     linear-gradient(135deg,#3b82f6,#6366f1,#a855f7);
+      --grad2:    linear-gradient(135deg,#06b6d4,#3b82f6,#6366f1);
     }
 
     html { scroll-behavior: smooth; }
@@ -35,65 +36,93 @@
       line-height: 1.6;
     }
 
-    /* ── NOISE TEXTURE ── */
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-      pointer-events: none; z-index: 0; opacity: 0.4;
+    /* ── SCROLL PROGRESS ── */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 2px; z-index: 200;
+      background: var(--grad);
+      width: 0%; transition: width .1s linear;
     }
 
-    /* ── ANIMATED GRADIENT ORBS ── */
+    /* ── GRID BACKGROUND ── */
+    .grid-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(99,102,241,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99,102,241,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 0%, black 30%, transparent 100%);
+    }
+
+    /* ── ORBS ── */
     .orbs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .orb {
       position: absolute; border-radius: 50%;
-      filter: blur(120px); opacity: 0.12;
-      animation: drift 18s ease-in-out infinite alternate;
+      filter: blur(130px); opacity: 0.1;
+      animation: drift 20s ease-in-out infinite alternate;
     }
-    .orb-1 { width: 700px; height: 700px; background: var(--indigo); top: -200px; left: -150px; animation-delay: 0s; }
-    .orb-2 { width: 500px; height: 500px; background: var(--blue);   bottom: -100px; right: -100px; animation-delay: -6s; }
-    .orb-3 { width: 400px; height: 400px; background: var(--purple); top: 40%; left: 40%; animation-delay: -12s; }
+    .orb-1 { width: 800px; height: 800px; background: radial-gradient(circle,#6366f1,transparent); top: -300px; left: -200px; }
+    .orb-2 { width: 600px; height: 600px; background: radial-gradient(circle,#3b82f6,transparent); bottom: -200px; right: -100px; animation-delay: -7s; }
+    .orb-3 { width: 500px; height: 500px; background: radial-gradient(circle,#a855f7,transparent); top: 40%; left: 35%; animation-delay: -14s; opacity: 0.07; }
 
     @keyframes drift {
-      from { transform: translate(0, 0) scale(1); }
-      to   { transform: translate(60px, 40px) scale(1.1); }
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(80px,50px) scale(1.12); }
     }
 
     /* ── NAVBAR ── */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      padding: 0 5%;
-      height: 68px;
+      height: 70px; padding: 0 6%;
       display: flex; align-items: center; justify-content: space-between;
-      background: rgba(6,11,24,0.7);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(4,8,15,0.8);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(99,102,241,0.12);
+      transition: background .3s;
     }
 
     .nav-logo {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.4rem; font-weight: 700;
-      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
-      text-decoration: none;
+      font-size: 1.45rem; font-weight: 700;
+      text-decoration: none; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .logo-z {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--grad);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: 800; color: #fff;
+      box-shadow: 0 0 20px rgba(99,102,241,0.5);
+    }
+    .logo-text {
+      background: var(--grad); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
     }
 
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
     .nav-links a {
-      color: var(--muted); text-decoration: none; font-size: 0.9rem;
-      transition: color .2s;
+      color: var(--muted); text-decoration: none; font-size: 0.875rem;
+      font-weight: 500; letter-spacing: 0.01em;
+      transition: color .2s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: var(--grad);
+      transform: scaleX(0); transition: transform .3s;
     }
     .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { transform: scaleX(1); }
 
     .nav-cta {
-      padding: 0.45rem 1.2rem;
-      background: var(--grad);
-      border: none; border-radius: 6px;
-      color: #fff; font-size: 0.85rem; font-weight: 600;
-      cursor: pointer; text-decoration: none;
-      transition: opacity .2s, transform .2s;
+      padding: 0.5rem 1.4rem; border-radius: 8px;
+      background: rgba(99,102,241,0.15);
+      border: 1px solid rgba(99,102,241,0.4);
+      color: #a5b4fc; font-size: 0.85rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      transition: all .25s;
     }
-    .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+    .nav-cta:hover {
+      background: var(--grad); border-color: transparent;
+      color: #fff; box-shadow: 0 0 25px rgba(99,102,241,0.4);
+    }
 
     /* ── SECTIONS ── */
     section { position: relative; z-index: 1; }
@@ -101,370 +130,493 @@
     /* ── HERO ── */
     #hero {
       min-height: 100vh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center;
-      padding: 120px 5% 80px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 130px 6% 80px;
     }
 
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.35rem 1rem;
-      background: rgba(99,102,241,0.12);
-      border: 1px solid rgba(99,102,241,0.3);
-      border-radius: 999px;
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.4rem 1.1rem;
+      background: rgba(99,102,241,0.08);
+      border: 1px solid rgba(99,102,241,0.25);
+      border-radius: 999px; margin-bottom: 2.2rem;
       font-size: 0.78rem; font-weight: 500; color: #a5b4fc;
-      margin-bottom: 2rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
       animation: fadeUp .6s ease both;
     }
-    .hero-badge span { width: 6px; height: 6px; background: var(--indigo); border-radius: 50%; animation: pulse 2s infinite; }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.5; transform: scale(1.4); }
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--indigo);
+      box-shadow: 0 0 8px var(--indigo);
+      animation: pulseAnim 2s infinite;
+    }
+    @keyframes pulseAnim {
+      0%,100%{ opacity:1; transform:scale(1); box-shadow:0 0 6px var(--indigo); }
+      50%{ opacity:.6; transform:scale(1.5); box-shadow:0 0 14px var(--indigo); }
     }
 
     h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.8rem, 7vw, 5.5rem);
-      font-weight: 700; line-height: 1.08;
+      font-size: clamp(3rem, 7.5vw, 6rem);
+      font-weight: 700; line-height: 1.06;
       letter-spacing: -0.03em;
       animation: fadeUp .7s .1s ease both;
     }
 
     .grad-text {
       background: var(--grad);
+      background-size: 200% 200%;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text;
-      background-size: 200% 200%;
-      animation: gradShift 4s ease infinite;
+      animation: gradShift 5s ease infinite;
+    }
+    @keyframes gradShift {
+      0%,100%{ background-position:0% 50%; }
+      50%{ background-position:100% 50%; }
     }
 
-    @keyframes gradShift {
-      0%, 100% { background-position: 0% 50%; }
-      50%       { background-position: 100% 50%; }
+    .cursor {
+      display: inline-block; width: 3px; height: 0.85em;
+      background: var(--indigo); margin-left: 4px;
+      vertical-align: middle; border-radius: 2px;
+      animation: blink 1s step-end infinite;
     }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
 
     .hero-sub {
-      max-width: 600px; margin: 1.5rem auto 0;
-      color: var(--muted); font-size: 1.05rem; line-height: 1.7;
+      max-width: 580px; margin: 1.8rem auto 0;
+      color: var(--muted); font-size: 1.05rem; line-height: 1.75;
       animation: fadeUp .7s .2s ease both;
     }
 
     .hero-btns {
       display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
-      margin-top: 2.5rem;
+      margin-top: 2.8rem;
       animation: fadeUp .7s .3s ease both;
     }
 
     .btn-primary {
-      padding: 0.75rem 2rem;
+      padding: 0.8rem 2.2rem; border-radius: 10px;
       background: var(--grad);
-      border: none; border-radius: 8px;
-      color: #fff; font-size: 0.95rem; font-weight: 600;
+      border: none; color: #fff;
+      font-size: 0.95rem; font-weight: 600;
       cursor: pointer; text-decoration: none;
-      transition: transform .2s, box-shadow .2s;
-      box-shadow: 0 0 30px rgba(99,102,241,0.35);
+      position: relative; overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+      box-shadow: 0 0 30px rgba(99,102,241,0.4);
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 45px rgba(99,102,241,0.5); }
+    .btn-primary::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(rgba(255,255,255,0.15), transparent);
+      opacity: 0; transition: opacity .25s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(99,102,241,0.6); }
+    .btn-primary:hover::after { opacity: 1; }
 
     .btn-ghost {
-      padding: 0.75rem 2rem;
+      padding: 0.8rem 2.2rem; border-radius: 10px;
       background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
       color: var(--text); font-size: 0.95rem; font-weight: 500;
       cursor: pointer; text-decoration: none;
-      transition: background .2s, border-color .2s;
+      transition: all .25s;
     }
-    .btn-ghost:hover { background: var(--glass-bg); border-color: var(--indigo); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.05); border-color: rgba(99,102,241,0.5); }
 
     .hero-chips {
-      display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center;
-      margin-top: 3.5rem;
+      display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center;
+      margin-top: 4rem;
       animation: fadeUp .7s .4s ease both;
     }
     .chip {
       padding: 0.3rem 0.9rem;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-bd);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
       border-radius: 999px;
-      font-size: 0.78rem; color: var(--muted);
+      font-size: 0.76rem; color: var(--muted);
+      transition: border-color .2s, color .2s;
+    }
+    .chip:hover { border-color: rgba(99,102,241,0.4); color: #a5b4fc; }
+
+    .scroll-hint {
+      margin-top: 4rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      color: var(--muted); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+      animation: fadeUp .7s .5s ease both;
+    }
+    .scroll-hint .line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(99,102,241,0.6), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%,100%{ transform:scaleY(1); opacity:1; }
+      50%{ transform:scaleY(0.5); opacity:0.4; }
     }
 
-    /* ── STATS BAR ── */
-    .stats-bar {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 0;
-      background: var(--glass-bg);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 2rem 5%;
+    /* ── LOGOS STRIP ── */
+    #logos {
+      padding: 2.5rem 6%; position: relative; z-index: 1;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      background: rgba(255,255,255,0.015);
     }
-    .stat-item {
-      flex: 1; min-width: 160px;
-      text-align: center; padding: 0.5rem 1rem;
+    .logos-label {
+      text-align: center; font-size: 0.72rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 1.6rem;
     }
-    .stat-item + .stat-item {
-      border-left: 1px solid var(--border);
+    .logos-row {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      align-items: center; gap: 2.5rem 3.5rem;
     }
+    .logo-badge {
+      display: flex; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.88rem; font-weight: 500;
+      opacity: 0.55; transition: opacity .2s;
+    }
+    .logo-badge:hover { opacity: 0.9; }
+
+    /* ── STATS ── */
+    #stats {
+      padding: 80px 6%; position: relative; z-index: 1;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem;
+    }
+    .stat-card {
+      flex: 1; min-width: 180px; max-width: 220px;
+      background: var(--glass);
+      border: 1px solid var(--glass-b);
+      border-radius: 16px; padding: 2rem 1.5rem;
+      text-align: center; position: relative; overflow: hidden;
+      transition: border-color .3s, transform .3s;
+    }
+    .stat-card:hover { border-color: rgba(99,102,241,0.4); transform: translateY(-4px); }
     .stat-num {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 2.2rem; font-weight: 700;
-      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      font-size: 2.8rem; font-weight: 700; line-height: 1;
+      background: var(--grad); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
     }
-    .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
 
-    /* ── SERVICES ── */
-    #services { padding: 100px 5%; }
-
+    /* ── SECTION COMMON ── */
     .section-label {
       display: inline-block;
-      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
       text-transform: uppercase; color: var(--indigo);
       margin-bottom: 0.8rem;
     }
-
     .section-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: 700; line-height: 1.2;
-      letter-spacing: -0.02em;
-      max-width: 520px;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      font-weight: 700; line-height: 1.18;
+      letter-spacing: -0.025em; max-width: 540px;
     }
+    .section-header { margin-bottom: 4rem; }
+    .section-header p { color: var(--muted); font-size: 0.95rem; margin-top: 0.8rem; max-width: 480px; }
 
-    .section-header { margin-bottom: 3.5rem; }
+    /* ── SERVICES ── */
+    #services { padding: 100px 6%; }
 
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.25rem;
     }
+
+    .service-card-wrap {
+      border-radius: 18px; padding: 1px;
+      background: var(--glass-b);
+      transition: background .3s;
+      position: relative;
+    }
+    .service-card-wrap::before {
+      content: ''; position: absolute; inset: 0; border-radius: 18px;
+      background: var(--grad);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      opacity: 0; transition: opacity .35s;
+    }
+    .service-card-wrap:hover::before { opacity: 1; }
 
     .service-card {
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-bd);
-      border-radius: 16px;
-      padding: 2rem;
-      transition: border-color .3s, transform .3s, box-shadow .3s;
-      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, rgba(15,20,40,0.95), rgba(8,12,28,0.95));
+      border-radius: 17px; padding: 2.2rem;
+      height: 100%;
+      transition: transform .3s;
     }
-    .service-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0; height: 1px;
-      background: var(--grad); opacity: 0;
-      transition: opacity .3s;
-    }
-    .service-card:hover { border-color: rgba(99,102,241,0.4); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
-    .service-card:hover::before { opacity: 1; }
+    .service-card-wrap:hover .service-card { transform: translateY(-3px); }
 
-    .service-icon {
-      width: 48px; height: 48px; border-radius: 12px;
+    .svc-icon-wrap {
+      width: 52px; height: 52px; border-radius: 14px;
       display: flex; align-items: center; justify-content: center;
-      margin-bottom: 1.2rem;
-      font-size: 1.5rem;
+      font-size: 1.6rem; margin-bottom: 1.3rem;
+      position: relative;
     }
-    .icon-blue   { background: rgba(59,130,246,0.15); }
-    .icon-indigo { background: rgba(99,102,241,0.15); }
-    .icon-purple { background: rgba(168,85,247,0.15); }
-    .icon-cyan   { background: rgba(6,182,212,0.15); }
-    .icon-green  { background: rgba(34,197,94,0.15); }
+    .svc-icon-wrap::after {
+      content: ''; position: absolute; inset: 0; border-radius: 14px;
+      background: currentColor; opacity: 0.12;
+    }
+    .ic-blue   { color: #3b82f6; }
+    .ic-indigo { color: #6366f1; }
+    .ic-purple { color: #a855f7; }
+    .ic-cyan   { color: #22d3ee; }
+    .ic-green  { color: #22c55e; }
+    .ic-pink   { color: #ec4899; }
 
     .service-card h3 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.1rem; font-weight: 600;
-      margin-bottom: 0.6rem;
+      font-size: 1.08rem; font-weight: 600; margin-bottom: 0.6rem;
     }
-    .service-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
-
-    .service-tags {
-      display: flex; flex-wrap: wrap; gap: 0.4rem;
-      margin-top: 1.2rem;
-    }
+    .service-card p { font-size: 0.86rem; color: var(--muted); line-height: 1.68; }
+    .service-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1.3rem; }
     .tag {
-      padding: 0.2rem 0.65rem;
-      background: rgba(99,102,241,0.1);
-      border: 1px solid rgba(99,102,241,0.2);
-      border-radius: 4px;
-      font-size: 0.72rem; color: #a5b4fc;
+      padding: 0.18rem 0.6rem;
+      background: rgba(99,102,241,0.08);
+      border: 1px solid rgba(99,102,241,0.18);
+      border-radius: 4px; font-size: 0.7rem; color: #a5b4fc;
     }
 
-    /* ── HOW WE WORK ── */
-    #process {
-      padding: 100px 5%;
-      background: linear-gradient(180deg, transparent, rgba(99,102,241,0.03), transparent);
-    }
-
-    .process-steps {
+    /* ── PROCESS ── */
+    #process { padding: 100px 6%; }
+    .process-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 2rem;
-      margin-top: 3.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0;
+      margin-top: 4rem;
+      border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
     }
-
-    .step {
-      display: flex; flex-direction: column; gap: 0.8rem;
+    .process-step {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid var(--border);
+      background: var(--glass);
+      transition: background .3s;
     }
-
+    .process-step:last-child { border-right: none; }
+    .process-step:hover { background: rgba(99,102,241,0.05); }
     .step-num {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 3rem; font-weight: 700;
-      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-      opacity: 0.5; line-height: 1;
+      font-size: 3.5rem; font-weight: 700;
+      background: var(--grad); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+      opacity: 0.35; line-height: 1; margin-bottom: 1rem;
     }
-
-    .step h4 {
+    .process-step h4 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1rem; font-weight: 600;
+      font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem;
     }
-    .step p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+    .process-step p { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { padding: 100px 6%; }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem; margin-top: 4rem;
+    }
+    .testi-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-b);
+      border-radius: 18px; padding: 2rem;
+      transition: border-color .3s, transform .3s;
+    }
+    .testi-card:hover { border-color: rgba(99,102,241,0.3); transform: translateY(-3px); }
+    .stars { color: #fbbf24; font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .testi-text { font-size: 0.88rem; color: var(--muted); line-height: 1.72; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 0.8rem; margin-top: 1.4rem; }
+    .avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.85rem; color: #fff;
+      flex-shrink: 0;
+    }
+    .testi-name { font-size: 0.85rem; font-weight: 600; }
+    .testi-role { font-size: 0.75rem; color: var(--muted); }
 
     /* ── ABOUT ── */
     #about {
-      padding: 100px 5%;
-      display: flex; flex-wrap: wrap; gap: 4rem; align-items: center;
+      padding: 100px 6%;
+      display: flex; flex-wrap: wrap; gap: 5rem; align-items: center;
     }
-
     .about-text { flex: 1; min-width: 280px; }
-    .about-text p { color: var(--muted); font-size: 0.95rem; line-height: 1.75; margin-top: 1rem; }
-    .about-text p + p { margin-top: 0.8rem; }
+    .about-text p { color: var(--muted); font-size: 0.93rem; line-height: 1.8; margin-top: 1rem; }
+    .about-text p + p { margin-top: 0.7rem; }
+    .about-features { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 2rem; }
+    .feat-row { display: flex; align-items: flex-start; gap: 0.75rem; }
+    .feat-dot {
+      width: 20px; height: 20px; border-radius: 6px;
+      background: rgba(99,102,241,0.2);
+      border: 1px solid rgba(99,102,241,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; flex-shrink: 0; margin-top: 2px;
+    }
+    .feat-row span { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
 
-    .about-visual {
-      flex: 1; min-width: 280px;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-bd);
-      border-radius: 20px;
-      padding: 2rem;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    .about-cards { flex: 1; min-width: 280px; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .acard {
+      background: var(--glass);
+      border: 1px solid var(--glass-b);
+      border-radius: 16px; padding: 1.5rem;
+      transition: border-color .3s;
     }
-
-    .about-card {
-      background: rgba(99,102,241,0.06);
-      border: 1px solid rgba(99,102,241,0.15);
-      border-radius: 12px;
-      padding: 1.2rem;
+    .acard:hover { border-color: rgba(99,102,241,0.35); }
+    .acard-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+    .acard-val {
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600;
     }
-    .about-card .label { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.3rem; }
-    .about-card .value {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.4rem; font-weight: 700;
-      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-    }
-    .about-card .desc { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+    .acard-sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.25rem; }
+    .acard-icon { font-size: 1.5rem; margin-bottom: 0.7rem; }
 
     /* ── CTA ── */
-    #contact {
-      padding: 100px 5%;
-      text-align: center;
+    #contact { padding: 100px 6%; text-align: center; }
+    .cta-wrap {
+      max-width: 750px; margin: 0 auto;
+      position: relative; border-radius: 28px; padding: 1px;
+      background: linear-gradient(135deg, rgba(99,102,241,0.5), rgba(168,85,247,0.3), rgba(59,130,246,0.5));
     }
-
-    .cta-box {
-      max-width: 700px; margin: 0 auto;
-      background: var(--glass-bg);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 4rem 3rem;
+    .cta-inner {
+      background: linear-gradient(135deg, rgba(10,14,30,0.97), rgba(6,9,20,0.97));
+      border-radius: 27px; padding: 5rem 3.5rem;
       position: relative; overflow: hidden;
     }
-    .cta-box::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: var(--grad);
-      opacity: 0.04;
+    .cta-glow {
+      position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+      width: 500px; height: 300px;
+      background: radial-gradient(ellipse, rgba(99,102,241,0.12), transparent 70%);
+      pointer-events: none;
     }
-
-    .cta-box h2 {
+    .cta-inner h2 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
-      font-weight: 700; line-height: 1.2;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700; line-height: 1.2; position: relative;
     }
-    .cta-box p { color: var(--muted); margin: 1rem 0 2rem; font-size: 0.95rem; }
-
-    .cta-form {
-      display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center;
-    }
+    .cta-inner p { color: var(--muted); margin: 1rem auto 2.5rem; max-width: 480px; position: relative; }
+    .cta-form { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; position: relative; }
     .cta-input {
-      flex: 1; min-width: 220px;
+      flex: 1; min-width: 230px;
       background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem 1rem;
-      color: var(--text); font-size: 0.9rem;
-      outline: none;
-      transition: border-color .2s;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 0.85rem 1.1rem;
+      color: var(--text); font-size: 0.9rem; outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      font-family: 'Inter', sans-serif;
     }
-    .cta-input:focus { border-color: var(--indigo); }
+    .cta-input:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(99,102,241,0.15); }
     .cta-input::placeholder { color: var(--muted); }
 
     /* ── FOOTER ── */
     footer {
-      padding: 3rem 5%;
-      border-top: 1px solid var(--border);
+      padding: 3.5rem 6% 2.5rem; position: relative; z-index: 1;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .footer-top {
+      display: flex; flex-wrap: wrap; gap: 2rem;
+      justify-content: space-between; align-items: flex-start;
+      margin-bottom: 3rem;
+    }
+    .footer-brand { max-width: 280px; }
+    .footer-logo-row {
+      display: flex; align-items: center; gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+    .footer-logo-text {
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 700;
+      background: var(--grad); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .footer-brand p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+    .footer-cols { display: flex; gap: 4rem; flex-wrap: wrap; }
+    .footer-col h5 {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text); margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+    .footer-col a { font-size: 0.83rem; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: 1.5rem;
       display: flex; flex-wrap: wrap; gap: 1rem;
-      align-items: center; justify-content: space-between;
+      justify-content: space-between; align-items: center;
     }
-    .footer-logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.1rem; font-weight: 700;
-      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    .footer-copy { font-size: 0.78rem; color: var(--muted); }
+    .footer-socials { display: flex; gap: 0.75rem; }
+    .social-btn {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--glass); border: 1px solid var(--glass-b);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.8rem; text-decoration: none;
+      transition: all .2s;
     }
-    .footer-links { display: flex; gap: 1.5rem; }
-    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color .2s; }
-    .footer-links a:hover { color: var(--text); }
-    .footer-copy { color: var(--muted); font-size: 0.8rem; }
+    .social-btn:hover { border-color: rgba(99,102,241,0.4); color: #a5b4fc; background: rgba(99,102,241,0.08); }
 
     /* ── ANIMATIONS ── */
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
+      from { opacity: 0; transform: translateY(28px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-
-    .reveal {
-      opacity: 0; transform: translateY(30px);
-      transition: opacity .6s ease, transform .6s ease;
-    }
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .65s ease, transform .65s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: .1s; }
+    .reveal-d2 { transition-delay: .2s; }
+    .reveal-d3 { transition-delay: .3s; }
 
     /* ── RESPONSIVE ── */
-    @media (max-width: 600px) {
+    @media (max-width: 700px) {
       .nav-links { display: none; }
-      .stat-item + .stat-item { border-left: none; border-top: 1px solid var(--border); }
-      .cta-box { padding: 2.5rem 1.5rem; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .process-step { border-right: none; border-bottom: 1px solid var(--border); }
+      .process-step:nth-child(odd) { border-right: 1px solid var(--border); }
+      .process-step:last-child { border-bottom: none; }
+      .cta-inner { padding: 3rem 1.5rem; }
       #about { flex-direction: column; }
+      .footer-cols { gap: 2rem; }
+    }
+    @media (max-width: 480px) {
+      .process-grid { grid-template-columns: 1fr; }
+      .process-step { border-right: none !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Orbs -->
+  <div id="progress-bar"></div>
+  <div class="grid-bg"></div>
   <div class="orbs">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
   </div>
 
-  <!-- Nav -->
+  <!-- NAV -->
   <nav>
-    <a href="#hero" class="nav-logo">Zync</a>
+    <a href="#hero" class="nav-logo">
+      <div class="logo-z">Z</div>
+      <span class="logo-text">Zync</span>
+    </a>
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
       <li><a href="#process">Process</a></li>
+      <li><a href="#testimonials">Clients</a></li>
       <li><a href="#about">About</a></li>
     </ul>
     <a href="#contact" class="nav-cta">Get in Touch</a>
   </nav>
 
-  <!-- Hero -->
+  <!-- HERO -->
   <section id="hero">
-    <div class="hero-badge"><span></span> Next-Gen Software Engineering</div>
+    <div class="hero-eyebrow"><span class="pulse-dot"></span>Software Product Engineering</div>
     <h1>
-      Build Products<br />Powered by <span class="grad-text">Intelligence</span>
+      We Build Products<br />Powered by <span class="grad-text" id="typewriter"></span><span class="cursor"></span>
     </h1>
     <p class="hero-sub">
-      Zync Technologies helps companies design, build, and scale AI-driven products
-      across cloud, data, and security — fast.
+      Zync Technologies helps startups and enterprises design, build, and scale
+      AI-driven software — across cloud, data, and security.
     </p>
     <div class="hero-btns">
       <a href="#services" class="btn-primary">Explore Services</a>
-      <a href="#contact" class="btn-ghost">Talk to Us</a>
+      <a href="#contact" class="btn-ghost">Start a Project &rarr;</a>
     </div>
     <div class="hero-chips">
       <span class="chip">AI &amp; Machine Learning</span>
@@ -472,198 +624,365 @@
       <span class="chip">Azure &amp; AWS</span>
       <span class="chip">DevOps &amp; CI/CD</span>
       <span class="chip">Cybersecurity</span>
+      <span class="chip">Product Engineering</span>
+    </div>
+    <div class="scroll-hint">
+      <div class="line"></div>
+      scroll
     </div>
   </section>
 
-  <!-- Stats -->
-  <div class="stats-bar reveal">
-    <div class="stat-item">
-      <div class="stat-num">50+</div>
-      <div class="stat-label">Projects Delivered</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">98%</div>
-      <div class="stat-label">Client Satisfaction</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">5+</div>
-      <div class="stat-label">Years of Expertise</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">24/7</div>
-      <div class="stat-label">Support Available</div>
+  <!-- LOGOS -->
+  <div id="logos" class="reveal">
+    <p class="logos-label">Technologies we work with</p>
+    <div class="logos-row">
+      <div class="logo-badge">&#9729; Microsoft Azure</div>
+      <div class="logo-badge">&#9749; AWS</div>
+      <div class="logo-badge">&#128013; Python / ML</div>
+      <div class="logo-badge">&#9096; Kubernetes</div>
+      <div class="logo-badge">&#128040; Docker</div>
+      <div class="logo-badge">&#9874; Terraform</div>
+      <div class="logo-badge">&#9881; GitHub Actions</div>
     </div>
   </div>
 
-  <!-- Services -->
+  <!-- STATS -->
+  <section id="stats">
+    <div class="stat-card reveal">
+      <div class="stat-num" data-target="50" data-suffix="+">0</div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div class="stat-card reveal reveal-d1">
+      <div class="stat-num" data-target="98" data-suffix="%">0</div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+    <div class="stat-card reveal reveal-d2">
+      <div class="stat-num" data-target="5" data-suffix="+">0</div>
+      <div class="stat-label">Years of Expertise</div>
+    </div>
+    <div class="stat-card reveal reveal-d3">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Support Available</div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
   <section id="services">
     <div class="section-header reveal">
       <span class="section-label">What We Do</span>
       <h2 class="section-title">Engineering services built for the future</h2>
+      <p>From AI pipelines to zero-trust security &mdash; we cover the full stack of modern software engineering.</p>
     </div>
     <div class="services-grid">
 
-      <div class="service-card reveal">
-        <div class="service-icon icon-indigo">🤖</div>
-        <h3>Artificial Intelligence</h3>
-        <p>From LLM integrations to custom ML pipelines, we build AI systems that learn, reason, and automate — turning data into competitive advantage.</p>
-        <div class="service-tags">
-          <span class="tag">LLMs</span><span class="tag">ML Pipelines</span><span class="tag">NLP</span><span class="tag">Computer Vision</span>
+      <div class="service-card-wrap reveal">
+        <div class="service-card">
+          <div class="svc-icon-wrap ic-indigo">&#129302;</div>
+          <h3>Artificial Intelligence</h3>
+          <p>LLM integrations, custom ML pipelines, and intelligent automation that turns raw data into measurable competitive advantage.</p>
+          <div class="service-tags">
+            <span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">ML Pipelines</span><span class="tag">NLP</span>
+          </div>
         </div>
       </div>
 
-      <div class="service-card reveal">
-        <div class="service-icon icon-cyan">📊</div>
-        <h3>Data Science</h3>
-        <p>We collect, model, and visualize your data so decision-makers get clear signals instead of noise. From ETL to dashboards.</p>
-        <div class="service-tags">
-          <span class="tag">ETL</span><span class="tag">Analytics</span><span class="tag">BI Dashboards</span><span class="tag">Data Modeling</span>
+      <div class="service-card-wrap reveal reveal-d1">
+        <div class="service-card">
+          <div class="svc-icon-wrap ic-cyan">&#128202;</div>
+          <h3>Data Science</h3>
+          <p>End-to-end data engineering &mdash; from ETL pipelines and feature stores to BI dashboards that give decision-makers clear signals.</p>
+          <div class="service-tags">
+            <span class="tag">ETL</span><span class="tag">Analytics</span><span class="tag">BI</span><span class="tag">Data Modeling</span>
+          </div>
         </div>
       </div>
 
-      <div class="service-card reveal">
-        <div class="service-icon icon-blue">☁️</div>
-        <h3>Cloud Infrastructure</h3>
-        <p>Scalable, secure, cost-efficient cloud architectures on Azure and AWS. We design and migrate with zero-downtime strategies.</p>
-        <div class="service-tags">
-          <span class="tag">Azure</span><span class="tag">AWS</span><span class="tag">Kubernetes</span><span class="tag">Serverless</span>
+      <div class="service-card-wrap reveal reveal-d2">
+        <div class="service-card">
+          <div class="svc-icon-wrap ic-blue">&#9729;</div>
+          <h3>Cloud Infrastructure</h3>
+          <p>Scalable, secure, cost-efficient architectures on Azure and AWS. Zero-downtime migrations and infrastructure-as-code by default.</p>
+          <div class="service-tags">
+            <span class="tag">Azure</span><span class="tag">AWS</span><span class="tag">Kubernetes</span><span class="tag">Serverless</span>
+          </div>
         </div>
       </div>
 
-      <div class="service-card reveal">
-        <div class="service-icon icon-green">⚙️</div>
-        <h3>DevOps &amp; CI/CD</h3>
-        <p>Automate your delivery pipeline from commit to production. We implement GitOps, IaC, and monitoring so teams ship faster and safer.</p>
-        <div class="service-tags">
-          <span class="tag">GitHub Actions</span><span class="tag">Terraform</span><span class="tag">Docker</span><span class="tag">Observability</span>
+      <div class="service-card-wrap reveal">
+        <div class="service-card">
+          <div class="svc-icon-wrap ic-green">&#9881;</div>
+          <h3>DevOps &amp; CI/CD</h3>
+          <p>Automated delivery pipelines, GitOps workflows, and observability stacks so teams ship faster and sleep better.</p>
+          <div class="service-tags">
+            <span class="tag">GitHub Actions</span><span class="tag">Terraform</span><span class="tag">Docker</span><span class="tag">Monitoring</span>
+          </div>
         </div>
       </div>
 
-      <div class="service-card reveal">
-        <div class="service-icon icon-purple">🔐</div>
-        <h3>Cybersecurity</h3>
-        <p>Protect your digital assets with threat modeling, penetration testing, zero-trust architecture, and continuous compliance monitoring.</p>
-        <div class="service-tags">
-          <span class="tag">Zero Trust</span><span class="tag">Pen Testing</span><span class="tag">SIEM</span><span class="tag">Compliance</span>
+      <div class="service-card-wrap reveal reveal-d1">
+        <div class="service-card">
+          <div class="svc-icon-wrap ic-purple">&#128274;</div>
+          <h3>Cybersecurity</h3>
+          <p>Zero-trust architecture, threat modeling, penetration testing, and continuous compliance &mdash; built in, not bolted on.</p>
+          <div class="service-tags">
+            <span class="tag">Zero Trust</span><span class="tag">Pen Testing</span><span class="tag">SIEM</span><span class="tag">SOC 2</span>
+          </div>
         </div>
       </div>
 
-      <div class="service-card reveal" style="background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(168,85,247,0.08)); border-color: rgba(99,102,241,0.25);">
-        <div class="service-icon icon-indigo">🚀</div>
-        <h3>Product Engineering</h3>
-        <p>End-to-end software product development — from architecture and prototyping through to launch and ongoing iteration.</p>
-        <div class="service-tags">
-          <span class="tag">Full Stack</span><span class="tag">APIs</span><span class="tag">System Design</span><span class="tag">Scaling</span>
+      <div class="service-card-wrap reveal reveal-d2">
+        <div class="service-card">
+          <div class="svc-icon-wrap ic-pink">&#128640;</div>
+          <h3>Product Engineering</h3>
+          <p>Full-stack product development from architecture to launch. We take ownership of outcomes, not just deliverables.</p>
+          <div class="service-tags">
+            <span class="tag">Full Stack</span><span class="tag">APIs</span><span class="tag">System Design</span><span class="tag">Scaling</span>
+          </div>
         </div>
       </div>
 
     </div>
   </section>
 
-  <!-- Process -->
+  <!-- PROCESS -->
   <section id="process">
     <div class="section-header reveal">
       <span class="section-label">How We Work</span>
-      <h2 class="section-title">From brief to shipped in four steps</h2>
+      <h2 class="section-title">From brief to shipped &mdash; transparently</h2>
+      <p>No months of silence. You see progress weekly, every step of the way.</p>
     </div>
-    <div class="process-steps">
-      <div class="step reveal">
+    <div class="process-grid reveal">
+      <div class="process-step">
         <div class="step-num">01</div>
         <h4>Discover</h4>
         <p>We learn your domain, users, constraints, and goals before writing a single line of code.</p>
       </div>
-      <div class="step reveal">
+      <div class="process-step">
         <div class="step-num">02</div>
         <h4>Architect</h4>
-        <p>We design the right system for your scale — not over-engineered, not under-built.</p>
+        <p>We design the right system for your scale &mdash; not over-engineered, not under-built.</p>
       </div>
-      <div class="step reveal">
+      <div class="process-step">
         <div class="step-num">03</div>
         <h4>Build</h4>
-        <p>Iterative delivery in short cycles. You see progress weekly, not after six months.</p>
+        <p>Iterative weekly delivery. You review, we refine. Full visibility throughout.</p>
       </div>
-      <div class="step reveal">
+      <div class="process-step">
         <div class="step-num">04</div>
         <h4>Scale</h4>
-        <p>Post-launch support, monitoring, and iteration so your product grows without breaking.</p>
+        <p>Post-launch support, monitoring, and ongoing iteration so your product grows safely.</p>
       </div>
     </div>
   </section>
 
-  <!-- About -->
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-header reveal">
+      <span class="section-label">Client Feedback</span>
+      <h2 class="section-title">Trusted by teams that ship</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testi-text">"Zync built our ML inference pipeline from scratch in 8 weeks. Clean architecture, excellent communication, and zero surprises at launch."</p>
+        <div class="testi-author">
+          <div class="avatar" style="background:linear-gradient(135deg,#6366f1,#a855f7)">AR</div>
+          <div>
+            <div class="testi-name">Alex R.</div>
+            <div class="testi-role">CTO, HealthTech Startup</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-d1">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testi-text">"Their DevOps team cut our deployment time from 2 hours to 8 minutes. The CI/CD pipeline they set up is still running perfectly a year later."</p>
+        <div class="testi-author">
+          <div class="avatar" style="background:linear-gradient(135deg,#3b82f6,#06b6d4)">SM</div>
+          <div>
+            <div class="testi-name">Sara M.</div>
+            <div class="testi-role">VP Engineering, FinTech Co.</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-d2">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testi-text">"We needed SOC 2 compliance fast. Zync's security team had us audit-ready in 10 weeks without disrupting our product roadmap."</p>
+        <div class="testi-author">
+          <div class="avatar" style="background:linear-gradient(135deg,#22c55e,#06b6d4)">JK</div>
+          <div>
+            <div class="testi-name">James K.</div>
+            <div class="testi-role">COO, SaaS Platform</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
   <section id="about">
     <div class="about-text reveal">
       <span class="section-label">About Zync</span>
-      <h2 class="section-title">A team that ships production-grade software</h2>
+      <h2 class="section-title">A team that takes ownership of outcomes</h2>
       <p>Zync Technologies is a software product engineering firm specializing in AI, cloud, and security. We partner with startups and enterprises to design and build products that are scalable by default.</p>
-      <p>We don't do bloated projects with months of silence. We move fast, communicate clearly, and take ownership of outcomes — not just deliverables.</p>
-      <div style="margin-top: 2rem;">
+      <p>We don't do bloated projects with months of silence. We move fast, communicate clearly, and hold ourselves accountable to real-world results.</p>
+      <div class="about-features">
+        <div class="feat-row"><div class="feat-dot">&#10003;</div><span>Weekly delivery cycles with full transparency</span></div>
+        <div class="feat-row"><div class="feat-dot">&#10003;</div><span>Senior engineers on every engagement</span></div>
+        <div class="feat-row"><div class="feat-dot">&#10003;</div><span>Security-first architecture across all services</span></div>
+        <div class="feat-row"><div class="feat-dot">&#10003;</div><span>Post-launch support and monitoring included</span></div>
+      </div>
+      <div style="margin-top:2.5rem;">
         <a href="#contact" class="btn-primary">Start a Project</a>
       </div>
     </div>
-    <div class="about-visual reveal">
-      <div class="about-card">
-        <div class="label">Headquarters</div>
-        <div class="value" style="font-size:1rem; -webkit-text-fill-color: var(--text); background: none;">Global Remote</div>
-        <div class="desc">Teams across time zones</div>
+    <div class="about-cards reveal reveal-d1">
+      <div class="acard">
+        <div class="acard-icon">&#127758;</div>
+        <div class="acard-label">Reach</div>
+        <div class="acard-val">Global Remote</div>
+        <div class="acard-sub">Teams across time zones</div>
       </div>
-      <div class="about-card">
-        <div class="label">Focus</div>
-        <div class="value" style="font-size:1rem; -webkit-text-fill-color: var(--text); background: none;">Product Eng.</div>
-        <div class="desc">End-to-end ownership</div>
+      <div class="acard">
+        <div class="acard-icon">&#127919;</div>
+        <div class="acard-label">Focus</div>
+        <div class="acard-val">Product Eng.</div>
+        <div class="acard-sub">End-to-end ownership</div>
       </div>
-      <div class="about-card">
-        <div class="label">Stack</div>
-        <div class="value" style="font-size:1rem; -webkit-text-fill-color: var(--text); background: none;">AI + Cloud</div>
-        <div class="desc">Azure, AWS, ML</div>
+      <div class="acard">
+        <div class="acard-icon">&#9729;</div>
+        <div class="acard-label">Stack</div>
+        <div class="acard-val">AI + Cloud</div>
+        <div class="acard-sub">Azure, AWS, ML</div>
       </div>
-      <div class="about-card">
-        <div class="label">Security</div>
-        <div class="value" style="font-size:1rem; -webkit-text-fill-color: var(--text); background: none;">Zero Trust</div>
-        <div class="desc">Built in, not bolted on</div>
+      <div class="acard">
+        <div class="acard-icon">&#128274;</div>
+        <div class="acard-label">Security</div>
+        <div class="acard-val">Zero Trust</div>
+        <div class="acard-sub">Built in by default</div>
       </div>
     </div>
   </section>
 
   <!-- CTA -->
   <section id="contact">
-    <div class="cta-box reveal">
-      <span class="section-label">Get Started</span>
-      <h2>Ready to build something <span class="grad-text">extraordinary?</span></h2>
-      <p>Tell us what you're working on. No sales pitch — just a conversation about your product.</p>
-      <form class="cta-form" onsubmit="handleSubmit(event)">
-        <input class="cta-input" type="email" placeholder="your@email.com" required />
-        <button type="submit" class="btn-primary">Let's Talk →</button>
-      </form>
+    <div class="cta-wrap reveal">
+      <div class="cta-inner">
+        <div class="cta-glow"></div>
+        <span class="section-label">Let's Build Together</span>
+        <h2>Ready to build something <span class="grad-text">extraordinary?</span></h2>
+        <p>No sales pitch &mdash; just a conversation about your product and how we can help.</p>
+        <form class="cta-form" onsubmit="handleSubmit(event)">
+          <input class="cta-input" type="email" placeholder="your@email.com" required />
+          <button type="submit" class="btn-primary">Let's Talk &rarr;</button>
+        </form>
+      </div>
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- FOOTER -->
   <footer>
-    <div class="footer-logo">Zync Technologies</div>
-    <div class="footer-links">
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <div class="logo-z" style="width:28px;height:28px;font-size:0.85rem;">Z</div>
+          <span class="footer-logo-text">Zync Technologies</span>
+        </div>
+        <p>Software product engineering for the AI era. We build fast, secure, and scalable &mdash; every time.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#services">AI &amp; Machine Learning</a></li>
+            <li><a href="#services">Data Science</a></li>
+            <li><a href="#services">Cloud Infrastructure</a></li>
+            <li><a href="#services">DevOps &amp; CI/CD</a></li>
+            <li><a href="#services">Cybersecurity</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#process">Our Process</a></li>
+            <li><a href="#testimonials">Clients</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
-    <div class="footer-copy">© 2024 Zync Technologies. All rights reserved.</div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2024 Zync Technologies. All rights reserved.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" title="LinkedIn">in</a>
+        <a href="#" class="social-btn" title="Twitter">&#120143;</a>
+        <a href="#" class="social-btn" title="GitHub">gh</a>
+      </div>
+    </div>
   </footer>
 
   <script>
-    // Scroll reveal
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
-    }, { threshold: 0.1 });
-    reveals.forEach(el => observer.observe(el));
+    /* SCROLL PROGRESS */
+    const bar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const s = document.documentElement.scrollTop;
+      const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      bar.style.width = (s / h * 100) + '%';
+    });
 
-    // Form
+    /* REVEAL ON SCROLL */
+    const reveals = document.querySelectorAll('.reveal');
+    const ro = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => ro.observe(el));
+
+    /* ANIMATED COUNTERS */
+    const counters = document.querySelectorAll('.stat-num[data-target]');
+    const co = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const target = +el.dataset.target;
+        const suffix = el.dataset.suffix || '';
+        let start = 0;
+        const dur = 1600;
+        const step = (timestamp) => {
+          if (!start) start = timestamp;
+          const progress = Math.min((timestamp - start) / dur, 1);
+          const ease = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(ease * target) + suffix;
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+        co.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(el => co.observe(el));
+
+    /* TYPEWRITER */
+    const words = ['Intelligence', 'AI', 'Data', 'the Cloud', 'Security'];
+    let wi = 0, ci = 0, deleting = false;
+    const tw = document.getElementById('typewriter');
+    function type() {
+      const word = words[wi];
+      if (!deleting) {
+        tw.textContent = word.slice(0, ++ci);
+        if (ci === word.length) { deleting = true; setTimeout(type, 1800); return; }
+      } else {
+        tw.textContent = word.slice(0, --ci);
+        if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; }
+      }
+      setTimeout(type, deleting ? 55 : 90);
+    }
+    type();
+
+    /* FORM */
     function handleSubmit(e) {
       e.preventDefault();
       const btn = e.target.querySelector('button');
       btn.textContent = 'Message sent ✓';
-      btn.style.opacity = '0.7';
+      btn.style.opacity = '0.75';
       btn.disabled = true;
     }
   </script>
